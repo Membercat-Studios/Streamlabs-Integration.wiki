@@ -1,4 +1,3 @@
-# Streamlabs Integration
 A simple minecraft plugin that allows your YouTube and Twitch chat to interact with your Minecraft game via donations.
 
 ## Installation

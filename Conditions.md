@@ -15,7 +15,7 @@ The configuration above will make sure that the action `example_reward` only tri
 You can add as many conditions as you want, for the action to execute, all of the conditions have to be **true**.
 
 ## Format
-A condition consists of 2 **elements** and one **operator**. For the first condition in the example above, the `{amount}` placeholder is the first element, the `>` is the operator and the `50` is the second element. Both elements can either be text, numbers or a placeholder. Be aware that misspelling placeholders will just convert them to text and only placeholders from the event specified in the current action can be used. Also make sure not to include unneccessary spaces as those might cause problems as well.
+A condition consists of 2 **elements** and one **operator**. For the first condition in the example above, the `{amount}` placeholder is the first element, the `>` is the operator and the `50` is the second element. Both elements can either be text, numbers or a placeholder. Be aware that misspelling placeholders will just convert them to text and only placeholders from the event type specified in the current action can be used. Also make sure not to include unneccessary spaces as those might cause problems as well.
 ```yaml
 conditions:
   - "(element 1)(operator)(element 2)"

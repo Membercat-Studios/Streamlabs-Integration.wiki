@@ -1,4 +1,3 @@
-# Messages
 The `messages` section of any action can be used to send messages in chat or as a title.
 
 ## Example Configuration

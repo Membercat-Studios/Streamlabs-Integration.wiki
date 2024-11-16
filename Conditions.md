@@ -1,4 +1,3 @@
-# Conditions
 Conditions can be used to limit the execution of an action to specific cases, for example, only executing an action if the donated amount is higher than 50$.
 
 ## Example Configuration

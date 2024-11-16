@@ -1,4 +1,3 @@
-# Commands
 The plugin is able to execute any minecraft or plugin command when an action gets triggered. For example, a donation could give the streamer some diamonds or spawn a bunch of zombies with the donator's name!
 
 ## Example Configuration

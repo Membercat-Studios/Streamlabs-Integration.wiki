@@ -1,4 +1,6 @@
-A simple minecraft plugin that allows your YouTube and Twitch chat to interact with your Minecraft game via donations.
+Welcome to the documentation!
+
+
 
 ## Installation
 1. Download the latest release from the Releases page on GitHub

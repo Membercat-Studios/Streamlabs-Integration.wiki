@@ -1,0 +1,32 @@
+# Conditions
+Conditions can be used to limit the execution of an action to specific cases, for example, only executing an action if the donated amount is higher than 50$.
+
+## Example Configuration
+```yaml
+actions:
+  example_reward:
+    ...
+    conditions:
+      - "{amount}>50"
+      - "{amount}<100"
+      - "{currency}=USD"
+```
+The configuration above will make sure that the action `example_reward` only triggers when the donated amount is between 50 and 100 USD.
+You can add as many conditions as you want, for the action to execute, all of the conditions have to be **true**.
+
+## Format
+A condition consists of 2 **elements** and one **operator**. For the first condition in the example above, the `{amount}` placeholder is the first element, the `>` is the operator and the `50` is the second element. Both elements can either be text, numbers or a placeholder. Be aware that misspelling placeholders will just convert them to text. Also make sure not to include unneccessary spaces as those might cause problems as well.
+```yaml
+conditions:
+  - "(element 1)(operator)(element 2)"
+```
+
+## Operators
+Currently, the plugin supports **7** different operators for comparing elements. Operators can require the element(s) to be of a specific type, so either numeric or just text (placeholders count as the value they get replaced with here). The following operators are currently supported:
+- `=` (Equality operator): Checks whether two elements equal eachother, independent of the element type (number, text)
+- `>` (Larger than operator): Checks if element 1 is larger than element 2, requires both of them to be a number
+- `>=` (Larger-equals than operator): Checks if element 1 is larger than element 2 or equal to element 2, requires both of them to be a number
+- `<` (Smaller than operator): Checks if element 1 is smaller than element 2, requires both of them to be a number
+- `<=` (Smaller than operator): Checks if element 1 is smaller than element 2 or equal to element 2, requires both of them to be a number
+- `.>` (Contains operator): Checks if element 2 contains element 1, requires both of them to be text
+- `<.` (Opposite contains operator): Checks if element 1 contains element 2, requires both of them to be text

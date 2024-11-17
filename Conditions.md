@@ -20,6 +20,15 @@ conditions:
   - "(element 1)(operator)(element 2)"
 ```
 
+## Inverting
+Any condition can be inverted by adding a `!` in front of the rest.
+```yaml
+conditions:
+  - "!(element 1)(operator)(element 2)"
+  - "!{message}.>i hate cats" # Example
+```
+The example condition above will only execute the action if the donation message does not contain the text "i hate cats".
+
 ## Operators
 Currently, the plugin supports **7** different operators for comparing elements. Operators can require the element(s) to be of a specific type, so either numeric or just text (placeholders count as the value they get replaced with here). The following operators are currently supported:
 - `=` (Equality operator): Checks whether two elements equal eachother, independent of the element type (number, text)

@@ -37,7 +37,7 @@ Triggered when someone cheers with **Twitch Bits**.
 Triggered when someone **follows** on twitch.
 
 ### twitch_host
-No clear documentation could found on this, seems to be similar or related to **Twitch Raids**.
+No clear documentation is available on this, seems to be similar or related to **Twitch Raids**.
 
 **Placeholders**
 - *All placeholders from the `streamlabs_donation` event type, with `amount` being the amount viewers.*

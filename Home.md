@@ -1,6 +1,8 @@
-Welcome to the documentation!
-
-
+Welcome to the documentation! After setting up the plugin, you should take a look at...
+- [Event Types](https://github.com/Domplanto/StreamLabsPlugin/wiki/Event-Types)
+- [Conditions](https://github.com/Domplanto/StreamLabsPlugin/wiki/Conditions)
+- [Messages](https://github.com/Domplanto/StreamLabsPlugin/wiki/Messages)
+- [Commands](https://github.com/Domplanto/StreamLabsPlugin/wiki/Commands)
 
 ## Installation
 1. Download the latest release from the Releases page on GitHub

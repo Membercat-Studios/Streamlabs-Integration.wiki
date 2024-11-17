@@ -13,7 +13,7 @@ actions:
 This example configuration will give everyone in the server the donated amount of money as minecraft diamonds, give the streamer the regeneration effect for a bit and spawn **the amount of donated money divided by ten** zombies with the donator's name. *I bet I'll never see a sentence like that again...*
 
 ## Placeholders and Affected Players
-Any placeholder supported by the event type of the current action can be used in any of the commands, using a non-existent placeholder or misspelling it will just use the placeholder instead of the actual value in the command. In additon to normal placeholders, commands also support a special `{player}` placeholder. If any command contains this placeholder, it will be executed for every player in the `affected_players` configuration, replacing the placeholder with the name each player.
+Any placeholder supported by the event type of the current action can be used in any of the commands, using a non-existent placeholder or misspelling it will just use the placeholder instead of the actual value in the command. In additon to normal placeholders, commands also support a special `{player}` placeholder. If any command contains this placeholder, it will be executed for every player in the `affected_players` configuration, replacing the placeholder with the name of each player.
 
 This can be useful if commands should only be executed for a specific player (for example, the streamer) or a specific group of players, without having to repeat the command for every player. The `affected_players` configuration can also be changed using the `/streamlabs player` sub-command for easy access (no need to reload the config afterwards).
 

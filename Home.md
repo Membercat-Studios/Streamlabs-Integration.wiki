@@ -34,7 +34,7 @@ You can add as many actions as you like in the `actions` field. An action has th
 actions:
   example_action:
     enabled: true # Whether the action is enabled
-    action: (Action type)
+    action: (Event type)
     conditions:
       - (List of conditions that have to be met in order for the action to execute)
     messages:

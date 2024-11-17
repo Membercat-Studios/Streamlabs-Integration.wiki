@@ -1,4 +1,4 @@
-The `messages` section of any action can be used to send messages in chat or as a title.
+The `messages` section of any action can be used to send messages in chat or as a title. Note that those messages will only be seen by players in the `affected_players` list in the configuration.
 
 ## Example Configuration
 ```yaml
@@ -10,7 +10,7 @@ actions:
       - "[title]§cNew Donation!"
       - "[subtitle]§a{user} §9donated {amount_formatted}!"
 ```
-This example configuration will send a message in chat informing about the donation and show a title for every player saying "New Donation!" and showing the donated amount.
+This example configuration will send a message in chat informing about the donation and show a title for affected players saying "New Donation!" and showing the donated amount.
 
 ## Message Types
 Message types are determined by the name in square brackets at the start of the line. If those are left out, the plugin will use the default (currently `message`). The following message types are currently supported:

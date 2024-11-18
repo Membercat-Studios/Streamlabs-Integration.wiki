@@ -39,11 +39,13 @@ Currently, the plugin supports **7** different operators for comparing elements.
 - `.>` (Contains operator): Checks if element 2 contains element 1, requires both of them to be text
 - `<.` (Opposite contains operator): Checks if element 1 contains element 2, requires both of them to be text
 
-## The Donation Condition
-Every action can optionally contain a **Donation Condition**, which can be used to limit the execution based on the donated amount in different currencies.
+## Donation conditions
+Every action can optionally contain a set of **Donation Conditions**, which can be used to limit the execution based on the donated amount in different currencies.
 ```yaml
-donation_condition:
+donation_conditions:
   - "USD>10.2"
+  - "USD<50"
   - "EUR>10"
+  - "EUR<50"
 ```
-The donation condition above will only execute the action if someone donates either above 10€ or above 10$. Note that only the one condition in the `donation_condition` list that uses the currency of the actual donation will actually be checked. Donation conditions also support any operator, be aware that placeholders are not currently supported.
+The donation conditions above will only execute the action if someone donates either between 10€ and 50€ or 10.2$ and 50$. Note that only the conditions in the `donation_conditions` list that use the currency of the actual donation will be checked. Donation conditions also support any operator, be aware that placeholders are not currently supported. The currency (for example `USD` in the example above) will work exactly like the `{amount_double}` placeholder when checking the conditions.

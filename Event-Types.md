@@ -61,7 +61,7 @@ Triggered when someone **subscribes** on twitch.
 ### youtube_subscription
 Triggered when someone **subscribes** on youtube *(this is NOT the membership event)*.
 
-### youtube_gift_membership
+### youtube_gift_memberships
 Triggered when someone **gifts memberships** on youtube.
 
 **Placeholders**

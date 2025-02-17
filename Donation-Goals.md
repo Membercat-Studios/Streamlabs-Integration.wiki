@@ -23,4 +23,4 @@ Let's take a look at this example goal type. The `add_amount` property specifies
 The `conditions` let you specify when something will be added to the goal, those will be checked on every Streamlabs event. To filter out only twitch bits events, we're using the **_type** [internal placeholder](https://github.com/Membercat-Studios/Streamlabs-Integration/wiki/Event-Types-&-Placeholders#placeholders-for-every-event-type).
 
 At last, donation goals also support messages, commands and rate limiters (like any action), which will be run when the goal is reached.
-To start a goal run `/streamlabs goal start {goal_type} {amount}` with `goal_type` being the goal type you want to use and `amount` being the actual amount you want to reach (for example 2000 to set a goal at 2000 bits)!
+To start a goal, run `/streamlabs goal start {goal_type} {amount}` with `goal_type` being the goal type you want to use and `amount` being the actual amount you want to reach (for example 2000 to set a goal at 2000 bits)!

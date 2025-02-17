@@ -49,3 +49,28 @@ donation_conditions:
   - "EUR<50"
 ```
 The donation conditions above will only execute the action if someone donates either between 10€ and 50€ or 10.2$ and 50$. Note that only the conditions in the `donation_conditions` list that use the currency of the actual donation will be checked. Donation conditions also support any operator, be aware that placeholders are not currently supported. The currency (for example `USD` in the example above) will work exactly like the `{amount_double}` placeholder when checking the conditions.
+
+## Changing Modes
+Using the `mode` parameter, you can change how conditions are processed. **AND**, the default, will only allow the action to execute if ALL of the conditions are true. **OR** will allow the action to execute if any of the conditions are true. Please note that the `mode` parameter only affects normal conditions and not donation conditions!
+```yaml
+mode: OR
+conditions:
+  - "{user}=codingcat"
+  - "{user}=Domplanto"
+```
+
+## Nesting conditions
+If you need to achieve some more complex logic, you might need to start **nesting conditions**. This allows you to check for conditions such as: *"If the user donated more than 100 bits, and included 'creeper' or 'aw man' in thier message"*.
+```yaml
+actions:
+  spawn_creeper:
+    ...
+    action: twitch_bits
+    conditions:
+      - "{amount}>100"
+      - mode: OR
+        conditions:
+          - "{message}.>creeper"
+          - "{message}.>aw man"
+```
+Here, we've added a condition to check for the amount of bits, and then added a nested **condition group** with the mode set to OR to check our message.

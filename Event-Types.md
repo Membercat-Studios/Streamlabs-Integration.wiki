@@ -29,14 +29,14 @@ There are some placeholders that are considered to be **internal**, meaning they
 ## Available Event Types
 
 ### streamlabs_donation
-Triggered when someone donates money through **Streamlabs tipping**. This event type also works as a base for every other donation event, `amount` and `amount_double` have a different meaning depending on the event, `amount_formatted` will be an empty string in some cases, `currency` can either be a real currency, or something like "Bits" in other events.
+Triggered when someone donates money through **Streamlabs tipping**. This event type also works as a base for every other donation event, `amount` and `amount_double` have a different meaning depending on the event, `amount_formatted` will be empty in some cases, `currency` can either be a real currency, or something like "Bits" in other events.
 
 **Placeholders**
 - **amount**: The amount of money donated, without the decimal point (for example 2, 6, 10, 100, 10000)
 - **amount_double**: The amount of money donated with the decimal point (for example 2.5, 6, 10, 100.7, 10000.54)
-- **amount_formatted**: The amount of money, formatted with the currency (for example $20.4, €20.4)
+- **amount_formatted**: The amount of money, formatted with the currency (for example $20.4, 20.4€)
 - **currency**: The currency of the donation (for example USD or EUR, for a full list, take a look at the [Streamlabs API Documentation](https://dev.streamlabs.com/docs/currency-codes))
-- **message**: The message sent with the donation, if no such message exists, just an empty string.
+- **message**: The message sent with the donation, if no such message exists, it stays empty.
 
 ### twitch_bits
 Triggered when someone cheers with **Twitch Bits**.
@@ -79,6 +79,15 @@ Triggered when someone **gifts memberships** on youtube.
 - *All placeholders from the `streamlabs_donation` event type, with `amount` being the amount of memberships gifted.*
 - **tier**: The tier of membership gifted
 - **tier_name**: The name of the gifted membership tier
+
+
+### youtube_receive_membership
+Triggered when someone **receives** a gifted membership on youtube.
+
+**Placeholders**
+- **tier**: The tier of membership received
+- **tier_name**: The name of the gifted membership tier
+- **gifter**: The person who gifted this membership to the user
 
 ### youtube_membership
 Triggered when someone buys a **Youtube Membership**.

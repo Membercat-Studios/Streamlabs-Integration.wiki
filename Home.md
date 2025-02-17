@@ -15,7 +15,7 @@ After setting up the plugin, you should take a look at...
 ![Image showing the location of the Account Settings option](https://github.com/user-attachments/assets/d3c0c15f-0794-42c8-bdec-3acd9149472f)
 ![Image showing the location of the API Token](https://github.com/user-attachments/assets/7aa234bb-3401-45ed-9434-164781d35e2e)
 
-## Commands
+# Commands
 The plugin can be controlled using the `/streamlabs` command, which is available to every player with the `streamlabs.admin` permission.
 The following sub-commands can be used:
 - `/streamlabs reload (noreconnect)`: Reloads the configuration, applys changes and shows issues if any were found. By default, the command also reconnects to the Streamlabs server to make sure changed token settings are applied, however this can be disabled by using the `noreconnect` argument.

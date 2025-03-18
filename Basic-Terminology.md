@@ -4,7 +4,7 @@ When someone donates, a [**Streamlabs event**](https://github.com/Membercat-Stud
 
 While doing all of that, you should definitely check out how to use the [**configuration system**](https://github.com/Membercat-Studios/Streamlabs-Integration/wiki/Configuration-and-Issues). To keep your configuration clean and easy to maintain, you should check out [**custom placeholders and string conditions**](https://github.com/Membercat-Studios/Streamlabs-Integration/wiki/Custom-placeholders-&-string-conditions). Finally, you can look at how to add an in-game scoreboard with the latest donators using the [**event history**](https://github.com/Membercat-Studios/Streamlabs-Integration/wiki/History-&-Visualization).
 
-Here's a fancy graph showing how all of those terms relate to eachother ~(yes I know it's misaligned)~:
+Here's a fancy graph showing how all of those terms relate to eachother:
 
 ![A diagram showing the relations between the terms explained](https://raw.githubusercontent.com/Membercat-Studios/Streamlabs-Integration/refs/heads/main/fany_chart.png)
 

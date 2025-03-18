@@ -6,4 +6,6 @@ While doing all of that, you should definitely check out how to use the [**confi
 
 Here's a fancy graph showing how all of those terms relate to eachother ~(yes I know it's misaligned)~:
 
-![A diagram showing the relations between the terms explained](https://github.com/user-attachments/assets/151f131e-0921-47e8-9861-f217d0cc03f8)
+![A diagram showing the relations between the terms explained](https://raw.githubusercontent.com/Membercat-Studios/Streamlabs-Integration/refs/heads/main/fany_chart.png)
+
+*(Chart re-created by [@Mazurex](https://github.com/Mazurex))*

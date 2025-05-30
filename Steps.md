@@ -1,0 +1,45 @@
+**Steps** can be used to respond to an event in many different ways, for example executing a command for displaying a message in chat.
+There are multiple types of steps that can be used to accomplish different things. On this page, we'll have a look through all of them and how you can use them to create awesome custom donation events!
+
+### Steps in an action
+An **action** has a `steps` property that contains all of the steps that will be executed once the action gets triggered:
+```yaml
+actions:
+  my_action:
+    enabled: true
+    action: youtube_gift_memberships
+    steps:
+      - message: "It works!"
+```
+The example above shows an action named `my_action` that will trigger once someone gifts some memberships on youtube.
+When that action gets triggered, it will send the message "It works" in the chat, using the `message` step.
+
+## Format
+As you can see in the example above, steps follow a certain format, determining the step's type and what exactly it does:
+```yaml
+- <step type>: <data>
+  <property>: value
+```
+- The *step type* is the type of the step, essentially determining what it will do
+- The *data* is what the step uses to execute its action, e.g. the message to send or the command to execute
+- A step can also have additional *properties* that can be used to further customize its execution, e.g. if a command should be executed as a player or from the console
+
+Here's an example of a basic `message` step:
+```yaml
+- message: "This is a test message!"
+```
+In this case, `message` is the step type, determining that we want to send a message, and `"This is a test message!"`is the step data which is used to send that message.
+
+### Placeholders
+A lot of steps allow you to use [placeholders](https://github.com/Membercat-Studios/Streamlabs-Integration/wiki/Event-Types-&-Placeholders#placeholders) in their data and additional properties, to allow for full integratio of data from the [Streamlabs event](https://github.com/Membercat-Studios/Streamlabs-Integration/wiki/Event-Types-&-Placeholders#placeholders) into the step execution.
+
+Here's an example of an action with a `command` step that gives the player as many diamonds as the amount of gifted memberships:
+```yaml
+actions:
+  give_diamonds:
+    enabled: true
+    action: youtube_gift_memberships
+    steps:
+      - command: "give YourMinecraftUsername minecraft:diamond {amount}"
+```
+There's a lot of things you can do to integrate event data into your actions, and you can achieve some really cool things with more advanced steps and logic. If you want to see some examples of the crazy things you can do with this, take a look at `<insert link>`. We'd suggest you to first read the rest of the entire documentation, since some of the examples might be hard to understand or confusing otherwise.

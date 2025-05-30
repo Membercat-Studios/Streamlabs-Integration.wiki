@@ -101,12 +101,16 @@ Executes any minecraft command, with support for placeholders.
 - **context** *(optional)*: What is executing the command, e.g. a certain player or the server console, if left out. Supports placeholders
 - **cancel_on_invalid_context** *(optional)*: Whether the plugin should cancel the command execution if an invalid context was provided. If set to `false` (and by default), the plugin will execute the command as the server console instead
 
-This step also allows the use of a special `{player}` placeholder *(only in the actual command)*, which, when used, will execute the given command for every player in the [`affected_players`](https://github.com/Membercat-Studios/Streamlabs-Integration/wiki/Configuration-and-Issues#affected-players) list, with the placeholder being replaced with thier name.
+This step also allows the use of a special `{player}` placeholder *(in the command and context)*, which, when used, will execute the given command for every player in the [`affected_players`](https://github.com/Membercat-Studios/Streamlabs-Integration/wiki/Configuration-and-Issues#affected-players) list, with the placeholder being replaced with thier name. If the placeholder is used in the `context` property, the first player from `affected_players` will be used.
 > [!TIP]
 > This step can optionally be used as a query to access the output of the command as a placeholder
 
 Here are some examples on how this step can be used:
 ```yaml
+- command: "time set 0"
+- command: "execute at {player} run summon wither"
+- command: "say I'm a player"
+  context: YourMinecraftUsername
 ```
 
 ### `delay`

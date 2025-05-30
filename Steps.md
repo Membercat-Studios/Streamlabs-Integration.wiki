@@ -55,17 +55,19 @@ Can be used to send a message in chat or as a title. [MiniMessage](https://docs.
   title_stay: <time in ms> # Optional
   title_fade_out: <time in ms> # Optional
 ```
-- **type**: The type of message to send, can be one of the following:
+- **\<type\>**: The type of message to send, can be one of the following:
   - **message** *(default if left out)*: A normal message in chat
   - **message_centered**: A normal chat message, but automatically centered based on the default minecraft character width
   - **title**: A title that will be shown on screen
   - **subtitle**: A subtitle that will be shown below an active title. This will **ONLY** show up if a `title` message is also being shown!
-- **content**: The content of the message to show, supports placeholders and MiniMessage
-- **title_fade_in**: An optional property defining the fade-in time for a title (in milliseconds)
-- **title_stay**: An optional property defining the time a title will stay on screen (in milliseconds)
-- **title_fade_out**: An optional property defining the fade-out time for a title (in milliseconds)
+- **\<content\>**: The content of the message to show, supports placeholders and MiniMessage
+- **title_fade_in** *(optional)*: The fade-in time for a title (in milliseconds)
+- **title_stay** *(optional)*: The time a title will stay on screen (in milliseconds)
+- **title_fade_out** *(optional)*: The fade-out time for a title (in milliseconds)
 > [!IMPORTANT]
 > The **title_fade_in**, **title_stay** and **title_fade_out** properties will only take effect when using the `title` message type, **NOT** `subtitle`!
+> 
+> Be aware that messages will also only be received by players in the [`affected_players`](https://github.com/Membercat-Studios/Streamlabs-Integration/wiki/Configuration-and-Issues#affected-players) list!
 
 Here are some examples on how this step can be used:
 ```yaml
@@ -85,3 +87,41 @@ Here are some examples on how this step can be used:
   title_fade_in: 5000
 - message: "[subtitle]This will take 5 seconds to fade in"
 ```
+
+### `command`
+Executes any minecraft command, with support for placeholders.
+```yaml
+- command: "<command>"
+  timeout: <time in ms> # Optional, default 500ms
+  context: <entity selector> # Optional, default = server console
+  cancel_on_invalid_context: <true/false> # Optional, default false
+```
+- **\<command\>**: The command to execute, supports placeholders
+- **timeout** *(optional)*: How long the plugin will wait for the command to finish executing *(in milliseconds)*
+- **context** *(optional)*: What is executing the command, e.g. a certain player or the server console, if left out. Supports placeholders
+- **cancel_on_invalid_context** *(optional)*: Whether the plugin should cancel the command execution if an invalid context was provided. If set to `false` (and by default), the plugin will execute the command as the server console instead
+
+This step also allows the use of a special `{player}` placeholder *(only in the actual command)*, which, when used, will execute the given command for every player in the [`affected_players`](https://github.com/Membercat-Studios/Streamlabs-Integration/wiki/Configuration-and-Issues#affected-players) list, with the placeholder being replaced with thier name.
+> [!TIP]
+> This step can optionally be used as a query to access the output of the command as a placeholder
+
+Here are some examples on how this step can be used:
+```yaml
+```
+
+### `delay`
+Waits for a certain amount of time before executing the next steps.
+```yaml
+- delay: <delay in ms>
+```
+The delay can either be a number or a placeholder, which the plugin will attempt to parse into a number. If that fails, a message will be displayed in the console and the delay will be skipped. Note that the delay is specified in milliseconds, and can't be negative or zero.
+
+### `function`
+Executes a function, optionally with the given parameters.
+```yaml
+- function: <function name>
+  parameters: # Optional
+    <param name>: <param value> # value support placeholders
+```
+- **\<function name\>**: The name/ID of the function to run, supports placeholders
+- **parameters** *(optional)*: A list of parameters that will be passed to the function *(read more)*

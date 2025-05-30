@@ -43,3 +43,44 @@ actions:
       - command: "give YourMinecraftUsername minecraft:diamond {amount}"
 ```
 There's a lot of things you can do to integrate event data into your actions, and you can achieve some really cool things with more advanced steps and logic. If you want to see some examples of the crazy things you can do with this, take a look at `<insert link>`. We'd suggest you to first read the rest of the entire documentation, since some of the examples might be hard to understand or confusing otherwise.
+
+# List of available steps
+This list will describe the function of every step, its properties and how it can be used.
+
+### `message`
+Can be used to send a message in chat or as a title. [MiniMessage](https://docs.advntr.dev/minimessage) formatting for colors etc. is supported, as well as placeholders.
+```yaml
+- message: "[<type>]<content>"
+  title_fade_in: <time in ms> # Optional
+  title_stay: <time in ms> # Optional
+  title_fade_out: <time in ms> # Optional
+```
+- **type**: The type of message to send, can be one of the following:
+  - **message** *(default if left out)*: A normal message in chat
+  - **message_centered**: A normal chat message, but automatically centered based on the default minecraft character width
+  - **title**: A title that will be shown on screen
+  - **subtitle**: A subtitle that will be shown below an active title. This will **ONLY** show up if a `title` message is also being shown!
+- **content**: The content of the message to show, supports placeholders and MiniMessage
+- **title_fade_in**: An optional property defining the fade-in time for a title (in milliseconds)
+- **title_stay**: An optional property defining the time a title will stay on screen (in milliseconds)
+- **title_fade_out**: An optional property defining the fade-out time for a title (in milliseconds)
+> [!IMPORTANT]
+> The **title_fade_in**, **title_stay** and **title_fade_out** properties will only take effect when using the `title` message type, **NOT** `subtitle`!
+#### Examples
+```yaml
+- message: "A normal message"
+- message: "[message]Another normal message"
+- message: "[message_centered]A centered message!"
+
+- message: "<red>I am red!"
+- message: "I am <b>bold</b>!"
+- message: "You can click <click:open_url:https://docs.advntr.dev/minimessage><aqua>This link</aqua></click> to find out more!"
+- message: "{user} just donated {amount_formatted}, <green>thanks</green>!"
+
+- message: "[title]A title"
+- message: "[subtitle]And a subtitle"
+
+- message: "[title]Another title"
+  title_fade_in: 5000
+- message: "[subtitle]This will take 5 seconds to fade in"
+```

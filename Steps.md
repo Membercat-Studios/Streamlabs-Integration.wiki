@@ -66,7 +66,8 @@ Can be used to send a message in chat or as a title. [MiniMessage](https://docs.
 - **title_fade_out**: An optional property defining the fade-out time for a title (in milliseconds)
 > [!IMPORTANT]
 > The **title_fade_in**, **title_stay** and **title_fade_out** properties will only take effect when using the `title` message type, **NOT** `subtitle`!
-#### Examples
+
+Here are some examples on how this step can be used:
 ```yaml
 - message: "A normal message"
 - message: "[message]Another normal message"

@@ -189,3 +189,92 @@ Variable placeholders created by this step will look like this: `{#placeholder}`
 - set_placeholder: "[another_test]<red>now I'm red"
 - message: "value: {#another_test}"
 ```
+
+## Logic Steps
+**Logic Steps** are special steps that take in a list of other steps as their value, and then execute them in a certain way (e.g. only if a certain condition is met or multiple times). The plugin supports the following logic steps:
+
+### `repeat`
+Executes the given steps **n** amount times, with **n** being configurable through the `amount` property.
+```yaml
+- repeat:
+    <steps to execute>
+  amount: <repeat amount> # Defaults to 2 when left out
+```
+- **amount**: How many times the given steps should be executed, supports placeholders
+
+Here are some examples on how this step can be used:
+```yaml
+- repeat:
+    - message: "I will be shown 5 times!"
+  amount: 5
+
+# This example assumes you're using the youtube_gifted_memberships event type
+- repeat:
+    - command: "execute at {player} run summon zombie"
+  amount: "{amount}"
+
+- set_placeholder: "[timer]10"
+- repeat:
+    - message: "[title]Explosion in {#timer}"
+    - set_placeholder: "[timer]{#timer}-1"
+    - delay: 1000
+  amount: 10
+- message: "[title]<red>Explosion now!"
+- command: "execute at {player} run summon tnt"
+```
+
+### `random`
+Randomly chooses one of the given steps and executes it.
+```yaml
+- random:
+    <steps to execute>
+  seed: <the random seed> # Optional
+```
+- **seed**: The seed used to randomly select a step, a time-based seed will be used if left out
+
+Here are some examples on how this step can be used:
+```yaml
+- random:
+    - message: "Option 1 chosen!"
+    - message: "Option 2 chosen!"
+    - message: "Option 3 chosen!"
+    - message: "Option 4 chosen!"
+
+- random:
+    - command: "kill {player}"
+    - message: "<green>You survived!"
+  seed: 123456
+```
+
+### `check`
+Executes the given steps if a certain list of conditions is met.
+```yaml
+- check:
+    <steps to execute when conditions are met>
+  else: # Optional
+    <steps to execute when conditions are not met>
+  conditions:
+    <conditions>
+  donation_conditions:
+    <donation conditions>
+  mode: <AND/OR>
+```
+This step has properties like `conditions` / `donation_conditions` and `mode`, which can also be found on actions and similar objects. To learn more about how they function, take a look at [conditions](https://github.com/Membercat-Studios/Streamlabs-Integration/wiki/Conditions)!
+
+Here are some examples on how this step can be used:
+```yaml
+- check:
+    - message: "<aqua>Donation high enough, giving diamonds!"
+    - command: "give {player} diamond 10"
+  conditions:
+    - "{amount}>20"
+
+- check:
+    - message: "<green>The message is: {message}"
+  else:
+    - message: "<red>Donation doesn't have a message!"
+  conditions:
+    - "!{message}=" # If message is not equal to "" (empty)
+```
+> [!NOTE]
+> The last example won't work with the `/streamlabs test` command, since using `message=` simply won't set the placeholder instead of setting it to an empty value. We'll rework the test command to support this behavior in a future update!

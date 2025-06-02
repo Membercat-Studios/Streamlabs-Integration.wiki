@@ -278,3 +278,52 @@ Here are some examples on how this step can be used:
 ```
 > [!NOTE]
 > The last example won't work with the `/streamlabs test` command, since using `message=` simply won't set the placeholder instead of setting it to an empty value. We'll rework the test command to support this behavior in a future update!
+
+## Queries
+**Queries** are another special type of step, which can be used to **qurey** (obtain) a certain value from the step, and then use that value in the form of a placeholder. Every query has an `output` property, used to specify the name of the output placeholder:
+```yaml
+- a_query: <value>
+  output: "placeholder_name"
+```
+The output placeholder follows this format: `{$placeholder_name}`. Here's a list of all supported queries:
+
+### `random_number`
+Returns a random number from the given range.
+```yaml
+- random_number: <range>
+  decimal: <amount of decimal places> # Optional, default 0
+  seed: <the random seed> # Optional
+  output: <output placeholder>
+```
+- **decimal**: The amount of decimal places to return, e.g. `2` will return a number like `0.01` and `4` returns `0.0058`
+- **seed**: The seed used to generate the random number, a time-based seed will be used if left out
+
+The **range** is used to specify the minimum (inclusive) and maximum (exclusive) bounds for the random number. By just specifying one number, the minimum bound will be set to zero.
+Optionally, you **can** also specify a minimum bound, by separating both numbers with a `|`. For example, here's a number range from 10 to 20: `10|20`
+
+### `random_element`
+Returns a random element from a **named collection**.
+```yaml
+- random_element: <collection>
+  seed: <the random seed> # Optional
+  output: <output placeholder>
+```
+- **seed**: The seed used to pick the random element, a time-based seed will be used if left out
+
+### `command`
+The [`command` step](https://github.com/Membercat-Studios/Streamlabs-Integration/wiki/Steps#command) can optionally be used as a query to retrieve the command result as a placeholder.
+```yaml
+- command: "<command>"
+  <other properties from the command step>
+  output: <output placeholder>
+  output_format: <text/json/minimessage/legacy_section/legacy_ampersand> # Optional, default text
+```
+- **output_format**: The format of the outputted message, can be one of:
+  - **text**: Plain text without any formatting
+  - **json**: The JSON representation of the returned component [(read more)](https://minecraft.wiki/w/Text_component_format/Before_Java_Edition_1.21.5)
+  - **minimessage**: The [MiniMessage](https://docs.advntr.dev/minimessage) representation of the command output, can directly be used in a [`message` step](https://github.com/Membercat-Studios/Streamlabs-Integration/wiki/Steps#command)
+  - **legacy_section**: The [legacy formatting code](https://minecraft.wiki/w/Formatting_codes) based representation of the command output, using the `§` character
+  - **legacy_ampersand**: The [legacy formatting code](https://minecraft.wiki/w/Formatting_codes) based representation of the command output, using the `&` character *(typically used by some plugins)*
+
+> [!NOTE]
+> If the [`{player}` placeholder](https://github.com/Membercat-Studios/Streamlabs-Integration/wiki/Configuration-and-Issues#affected-players) is used in the query variant of this step, it will only run the command once, with the placeholder being replaced with the first player in the list.

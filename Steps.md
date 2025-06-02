@@ -283,9 +283,13 @@ Here are some examples on how this step can be used:
 **Queries** are another special type of step, which can be used to **qurey** (obtain) a certain value from the step, and then use that value in the form of a placeholder. Every query has an `output` property, used to specify the name of the output placeholder:
 ```yaml
 - a_query: <value>
+  input: <input data> # Only present on transformation queries
   output: "placeholder_name"
 ```
-The output placeholder follows this format: `{$placeholder_name}`. Here's a list of all supported queries:
+The output placeholder follows this format: `{$placeholder_name}` and can be used in all steps after the query step.
+Some queries also support an `input` property that they then **transform** (modify) in some way, and output the transformed value. Those queries are called **transformation queries**.
+
+Here's a list of all supported queries:
 
 ### `random_number`
 Returns a random number from the given range.
@@ -327,3 +331,6 @@ The [`command` step](https://github.com/Membercat-Studios/Streamlabs-Integration
 
 > [!NOTE]
 > If the [`{player}` placeholder](https://github.com/Membercat-Studios/Streamlabs-Integration/wiki/Configuration-and-Issues#affected-players) is used in the query variant of this step, it will only run the command once, with the placeholder being replaced with the first player in the list.
+
+### `expression`
+A transformation query that takes in a [regular expression](https://en.wikipedia.org/wiki/Regular_expression) and attempts to match the input against that.

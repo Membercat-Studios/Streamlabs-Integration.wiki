@@ -120,12 +120,29 @@ Waits for a certain amount of time before executing the next steps.
 ```
 The delay can either be a number or a placeholder, which the plugin will attempt to parse into a number. If that fails, a message will be displayed in the console and the delay will be skipped. Note that the delay is specified in milliseconds, and can't be negative or zero.
 
+### `cancel`
+Completely stops the execution of the current action.
+```yaml
+- cancel: <true/false> # Supports placeholders
+```
+The step will only stop action execution if the provided value is `true`, with that value supporting placeholders.
+
 ### `function`
 Executes a function, optionally with the given parameters.
 ```yaml
 - function: <function name>
   parameters: # Optional
-    <param name>: <param value> # value support placeholders
+    <param name>: <param value> # value supports placeholders
 ```
 - **\<function name\>**: The name/ID of the function to run, supports placeholders
 - **parameters** *(optional)*: A list of parameters that will be passed to the function *(read more)*
+
+### `set_placeholder`
+Creates or changes an existing variable placeholder with the given value.
+```yaml
+- set_placeholder: "[<placeholder name>]<value>"
+```
+- **\<placeholder name\>**: The name of the placeholder to create/change
+- **\<value\>**: The value to set the placeholder to, supports placeholders and math expressions
+
+Variable placeholders created by this step will look like this: `{#placeholder}`

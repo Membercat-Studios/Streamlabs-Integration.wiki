@@ -120,12 +120,34 @@ Waits for a certain amount of time before executing the next steps.
 ```
 The delay can either be a number or a placeholder, which the plugin will attempt to parse into a number. If that fails, a message will be displayed in the console and the delay will be skipped. Note that the delay is specified in milliseconds, and can't be negative or zero.
 
+Here are some examples on how this step can be used:
+```yaml
+- message: "Hello!"
+- delay: 1000
+- message: "I will appear after 1 second!"
+
+- message: "[title]Teleporting you in 3..."
+- delay: 1000
+- message: "[title]Teleporting you in 2..."
+- delay: 1000
+- message: "[title]Teleporting you in 1..."
+- delay: 1000
+- message: "[title]Teleporting now!"
+- command: "tp {player} 0 100 0"
+
+- delay: "{amount}"
+```
+
 ### `cancel`
 Completely stops the execution of the current action.
 ```yaml
 - cancel: <true/false> # Supports placeholders
 ```
-The step will only stop action execution if the provided value is `true`, with that value supporting placeholders.
+The step will only stop action execution if the provided value is `true`, with that value supporting placeholders. Here are some examples on how this step can be used:
+```yaml
+- cancel: true
+- cancel: "{a_placeholder}"
+```
 
 ### `function`
 Executes a function, optionally with the given parameters.
@@ -137,6 +159,15 @@ Executes a function, optionally with the given parameters.
 - **\<function name\>**: The name/ID of the function to run, supports placeholders
 - **parameters** *(optional)*: A list of parameters that will be passed to the function *(read more)*
 
+Here are some examples on how this step can be used:
+```yaml
+- function: my_function
+- function: another_function
+  text: "this is a lot of text"
+  number: 69
+- function: "{function_name_placeholder}"
+```
+
 ### `set_placeholder`
 Creates or changes an existing variable placeholder with the given value.
 ```yaml
@@ -145,4 +176,16 @@ Creates or changes an existing variable placeholder with the given value.
 - **\<placeholder name\>**: The name of the placeholder to create/change
 - **\<value\>**: The value to set the placeholder to, supports placeholders and math expressions
 
-Variable placeholders created by this step will look like this: `{#placeholder}`
+Variable placeholders created by this step will look like this: `{#placeholder}`. Here are some examples on how this step can be used:
+```yaml
+- set_placeholder: "[test]Test!"
+- message: "This is a {#test}"
+
+- set_placeholder: "[amount_times_two]{amount}*2"
+- message: "Amount times 2: {#amount_times_two}"
+
+- set_placeholder: "[another_test]this is a test"
+- message: "value: {#another_test}"
+- set_placeholder: "[another_test]<red>now I'm red"
+- message: "value: {#another_test}"
+```

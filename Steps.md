@@ -305,6 +305,28 @@ Returns a random number from the given range.
 The **range** is used to specify the minimum (inclusive) and maximum (exclusive) bounds for the random number. By just specifying one number, the minimum bound will be set to zero.
 Optionally, you **can** also specify a minimum bound, by separating both numbers with a `|`. For example, here's a number range from 10 to 20: `10|20`
 
+Here are some examples on how this step can be used:
+```yaml
+- random_number: 1|10
+  output: "spawn_amount"
+- repeat:
+    - command: "execute at {player} run summon zombie"
+  amount: "{$spawn_amount}"
+
+- random_number: 1|64
+  output: "amount"
+- command: "give {player} minecraft:stick {$amount}"
+
+- random_number: 2
+  output: "the_number"
+- check:
+    - message: "<green>The number is 1!"
+  else:
+    - message: "<red>The number is zero!"
+  conditions:
+    - "{$the_number}=1"
+```
+
 ### `random_element`
 Returns a random element from a **named collection**.
 ```yaml
@@ -313,6 +335,23 @@ Returns a random element from a **named collection**.
   output: <output placeholder>
 ```
 - **seed**: The seed used to pick the random element, a time-based seed will be used if left out
+
+Here are some examples on how this step can be used:
+```yaml
+- random_element: player
+  output: "the_player"
+- command: "kill {$the_player}"
+
+- random_element: living_entity_type
+  output: "entity"
+- command: "execute at {player} run summon {$entity}"
+
+- random_element: item
+  output: "item"
+- random_number: 1|64
+  output: "amount"
+- command: "give {player} {$item} {$amount}"
+```
 
 ### `command`
 The [`command` step](https://github.com/Membercat-Studios/Streamlabs-Integration/wiki/Steps#command) can optionally be used as a query to retrieve the command result as a placeholder.
@@ -332,20 +371,54 @@ The [`command` step](https://github.com/Membercat-Studios/Streamlabs-Integration
 > [!NOTE]
 > If the [`{player}` placeholder](https://github.com/Membercat-Studios/Streamlabs-Integration/wiki/Configuration-and-Issues#affected-players) is used in the query variant of this step, it will only run the command once, with the placeholder being replaced with the first player in the list.
 
+Here are some examples on how this step can be used:
+```yaml
+- command: "seed"
+  output_format: minimessage
+  output: "seed_output"
+- message: "Output of the seed command: {$seed_output}"
+
+# We're using the expression query to find all of the digits in the output of the command
+# This is what we're matching exactly:
+# Example: The time is 6000
+#                      ^^^^
+- command: "time query daytime"
+  output: "raw_command"
+- expression: "\\d+" # Matches one or more digits
+  input: "{$raw_command}"
+  ouput: "daytime"
+- check:
+    - message: "It is night!"
+  else:
+    - message: "It is day!"
+  conditions:
+    - "{$daytime}>13000" # https://minecraft.wiki/w/Daylight_cycle
+```
+
 ### `expression`
 A transformation query that takes in a [regular expression](https://en.wikipedia.org/wiki/Regular_expression) and attempts to match the input against that.
 ```yaml
 - expression: "<regex>"
   input: "<input value>"
-  action: <MATCH/REPLACE>
+  action: <MATCH/REPLACE> # MATCH by default
+  use_placeholders: <true/false> # false by default
   replacement: "<replacement text>"
+  group: "<name of a group in the expression>"
   output: <output placeholder>
 ```
 - **\<regex\>**: A [regular expression](https://en.wikipedia.org/wiki/Regular_expression) that is used to match the input value. If you're not familiar with regex, I'd recommend websites like [regex101](https://regex101.com/) or [AutoRegex](https://www.autoregex.xyz/) *(I wouldn't usually recommend using AI tools in programming related scenarios, unless you know what you're doing. In this case, it can just be helpful if you don't have the time to learn how regex works!)*
 - **action**: The action to perform on the input using the given expression:
    - **MATCH**: If some part of the input matches the expression, that part will be returned
    - **REPLACE**: If some part of the input matches the expression, that part will be replaced with the value in `replacement`
+   - **GROUP**: Makes the query return the value of a [named capturing group](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Regular_expressions/Named_capturing_group) in the expression
+- **use_placeholders**: Whether placeholders should be enabled in the expression. Note that enabling this will 
 - **replacement*: The replacement to use if `action` is set to `REPLACE`
+- **group**: The name of the capturing group to use if `action` is set to `GROUP`
+
+Here are some examples on how this step can be used:
+```yaml
+- expression: ""
+```
 
 ### `extract`
 A transformation query that can *extract* an element of a named collection from a given input.

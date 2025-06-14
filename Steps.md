@@ -334,3 +334,24 @@ The [`command` step](https://github.com/Membercat-Studios/Streamlabs-Integration
 
 ### `expression`
 A transformation query that takes in a [regular expression](https://en.wikipedia.org/wiki/Regular_expression) and attempts to match the input against that.
+```yaml
+- expression: "<regex>"
+  input: "<input value>"
+  action: <MATCH/REPLACE>
+  replacement: "<replacement text>"
+  output: <output placeholder>
+```
+- **\<regex\>**: A [regular expression](https://en.wikipedia.org/wiki/Regular_expression) that is used to match the input value. If you're not familiar with regex, I'd recommend websites like [regex101](https://regex101.com/) or [AutoRegex](https://www.autoregex.xyz/) *(I wouldn't usually recommend using AI tools in programming related scenarios, unless you know what you're doing. In this case, it can just be helpful if you don't have the time to learn how regex works!)*
+- **action**: The action to perform on the input using the given expression:
+   - **MATCH**: If some part of the input matches the expression, that part will be returned
+   - **REPLACE**: If some part of the input matches the expression, that part will be replaced with the value in `replacement`
+- **replacement*: The replacement to use if `action` is set to `REPLACE`
+
+### `extract`
+A transformation query that can *extract* an element of a named collection from a given input.
+```yaml
+- extract: <collection>
+  input: "<input value>"
+  output: <output placeholder>
+```
+This query can be used to extract things like the name of a player or the ID of a biome from a chat message like "Please teleport me to Player123", ignoring things like capitalization and the location of the name in the message.

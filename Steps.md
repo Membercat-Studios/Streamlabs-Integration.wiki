@@ -199,8 +199,10 @@ Executes the given steps **n** amount times, with **n** being configurable throu
 - repeat:
     <steps to execute>
   amount: <repeat amount> # Defaults to 2 when left out
+  server_thread: <true/false> # Optional, false by default
 ```
 - **amount**: How many times the given steps should be executed, supports placeholders
+- **server_thread**: Whether to run all of the selected steps on the server thread, read more here
 
 Here are some examples on how this step can be used:
 ```yaml
@@ -212,6 +214,7 @@ Here are some examples on how this step can be used:
 - repeat:
     - command: "execute at {player} run summon zombie"
   amount: "{amount}"
+  server_thread: true
 
 - set_placeholder: "[timer]10"
 - repeat:
@@ -312,6 +315,7 @@ Here are some examples on how this step can be used:
 - repeat:
     - command: "execute at {player} run summon zombie"
   amount: "{$spawn_amount}"
+  server_thread: true
 
 - random_number: 1|64
   output: "amount"
@@ -351,6 +355,67 @@ Here are some examples on how this step can be used:
 - random_number: 1|64
   output: "amount"
 - command: "give {player} {$item} {$amount}"
+```
+
+### `expression`
+A transformation query that takes in a [regular expression](https://en.wikipedia.org/wiki/Regular_expression) and attempts to match the input against that.
+```yaml
+- expression: "<regex>"
+  input: "<input value>"
+  action: <MATCH/REPLACE/GROUP> # MATCH by default
+  use_placeholders: <true/false> # false by default
+  replacement: "<replacement text>" # Optional, only works with REPLACE
+  group: "<name of a group in the expression>" # Optional, only works with GROUP
+  output: <output placeholder>
+```
+- **\<regex\>**: A [regular expression](https://en.wikipedia.org/wiki/Regular_expression) that is used to match the input value. If you're not familiar with regex, I'd recommend websites like [regex101](https://regex101.com/) or [AutoRegex](https://www.autoregex.xyz/) *(I wouldn't usually recommend using AI tools in programming related scenarios, unless you know what you're doing. In this case, it can just be helpful if you don't have the time to learn how regex works!)*
+- **action**: The action to perform on the input using the given expression:
+   - **MATCH**: If some part of the input matches the expression, that part will be returned
+   - **REPLACE**: If some part of the input matches the expression, that part will be replaced with the value in `replacement`
+   - **GROUP**: Makes the query return the value of a [named capturing group](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Regular_expressions/Named_capturing_group) in the expression
+- **use_placeholders**: Whether placeholders should be enabled in the expression.
+- **replacement**: The replacement to use if `action` is set to `REPLACE`
+- **group**: The name of the capturing group to use if `action` is set to `GROUP`
+
+If no match could be found for the given expression, the query will return an empty string (`""`).
+
+> [!NOTE]
+> Enabling `use_placeholders` is not recommended if not explicitly necessary, since the plugin will compile the expression at runtime instead of doing so when the plugin reloads. Using this feature will disable all of the config reload-time checks (e.g. if the expression is valid or a chosen capturing group exists), which can lead to the query failing without proper testing.
+
+Here are some examples on how this step can be used:
+```yaml
+- expression: "\\d+" # Matches any digit
+  input: "{message}"
+  output: "testing"
+- check:
+    - message: "<green>Message contains digits!"
+  else:
+    - message: "<red>Message doesn't contain any digits!"
+  conditions:
+    - "!{$testing}=" # Checks for testing not being empty, meaning the expression matches
+
+- expression: "(?i)hi+\\s*" # Matches every occurrence of "hi" with an arbitrary amount of "i"s and spaces
+  input: "{message}"
+  output: "message_without_hi"
+  action: REPLACE
+  replacement: "" # Replaces all of the "hi" occurrences with nothing
+- message: "Original: \"{message}\", without HIs: \"{$message_without_hi}\""
+
+- expression: "(?<amount>\\d+)\\s*cats?" # Matches every occurrence of "(some number) cats / cat", and captures the number in a group named "amount"
+  input: "{message}"
+  output: "cats_amount"
+  action: GROUP
+  group: "amount"
+- check:
+    - message: "[title]<red>No cat amount present!"
+    - cancel: true # Cancels the entire action if no cat amount is present in the message
+  conditions:
+    - "{$cats_amount}=" # Checks for the group being empty, meaning no match could be found
+- repeat: # Spawns as many cats as the user requested in their message
+    - command: "execute at {player} run summon cat"
+  amount: "{$cats_amount}"
+  server_thread: true
+- message: "[title]<green>Spawned <aqua>{$cats_amount}</aqua> cats!"
 ```
 
 ### `command`
@@ -393,31 +458,6 @@ Here are some examples on how this step can be used:
     - message: "It is day!"
   conditions:
     - "{$daytime}>13000" # https://minecraft.wiki/w/Daylight_cycle
-```
-
-### `expression`
-A transformation query that takes in a [regular expression](https://en.wikipedia.org/wiki/Regular_expression) and attempts to match the input against that.
-```yaml
-- expression: "<regex>"
-  input: "<input value>"
-  action: <MATCH/REPLACE> # MATCH by default
-  use_placeholders: <true/false> # false by default
-  replacement: "<replacement text>"
-  group: "<name of a group in the expression>"
-  output: <output placeholder>
-```
-- **\<regex\>**: A [regular expression](https://en.wikipedia.org/wiki/Regular_expression) that is used to match the input value. If you're not familiar with regex, I'd recommend websites like [regex101](https://regex101.com/) or [AutoRegex](https://www.autoregex.xyz/) *(I wouldn't usually recommend using AI tools in programming related scenarios, unless you know what you're doing. In this case, it can just be helpful if you don't have the time to learn how regex works!)*
-- **action**: The action to perform on the input using the given expression:
-   - **MATCH**: If some part of the input matches the expression, that part will be returned
-   - **REPLACE**: If some part of the input matches the expression, that part will be replaced with the value in `replacement`
-   - **GROUP**: Makes the query return the value of a [named capturing group](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Regular_expressions/Named_capturing_group) in the expression
-- **use_placeholders**: Whether placeholders should be enabled in the expression. Note that enabling this will 
-- **replacement*: The replacement to use if `action` is set to `REPLACE`
-- **group**: The name of the capturing group to use if `action` is set to `GROUP`
-
-Here are some examples on how this step can be used:
-```yaml
-- expression: ""
 ```
 
 ### `extract`

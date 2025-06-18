@@ -1,19 +1,19 @@
-This page will explain the function of basic configuration elements, such as the `streamlabs` section, `affected_players` and how to read and fix issues in your config. Other topics covering how to use more complex parts of the config (such as actions, custom placeholders, etc.) have thier own wiki pages where you can find detailed guides on how to use them.
+This page will explain the function of basic configuration elements, such as the `streamlabs` section, `affected_players` and how to read and fix issues in your config. Other topics covering how to use more complex parts of the config (such as actions, custom placeholders, etc.) have their own wiki pages where you can find detailed guides on how to use them.
 
 ## The Streamlabs section
 The first section of the config, named `streamlabs` is used to configure basic settings, such as the socket token.
 ```yaml
 streamlabs:
   socket_token: iNSerTyoUrTokeNheRe123456789 # The token used to connect to the streamlabs server
-  show_status_messages: true # Whether the plugin should display stauts messages, such as "Lost connection to the server" in chat
+  show_status_messages: true # Whether the plugin should display status messages, such as "Lost connection to the server" in chat
   auto_connect: true # If disabled, the plugin will not try to connect at startup or when using /streamlabs reload (the latter only applies if no connection is currently established)
 ```
-The socket token works similar to a password and username, allowing the plugin to access your streamlabs account and receive events from your it. *(The socket token only allows clients to **receive** events from your account, it is not able to modify your stream/account in any way, which differenciates it from the API access token!)*
+The socket token works similar to a password and username, allowing the plugin to access your streamlabs account and receive events from your it. *(The socket token only allows clients to **receive** events from your account, it is not able to modify your stream/account in any way, which differentiates it from the API access token!)*
 
 `send_status_messages` will determine whether status messages get sent, note that those will only be sent to players with the `streamlabs.status` permission.
 
 ## Affected players
-The `affected_players` list contains usernames of players who will receive messages sent by actions and who will be listed in the [`{player}` placeholder in commands](https://github.com/Membercat-Studios/Streamlabs-Integration/wiki/Commands#placeholders-and-affected-players).
+The `affected_players` list contains usernames of players who will receive messages sent by actions and who will be listed in the [`{player}` placeholder in command steps](https://github.com/Membercat-Studios/Streamlabs-Integration/wiki/Steps#command).
 Affected players can also be modified directly by `/streamlabs player add/remove {player}` without having to reload the config.
 
 # Configuration Issues
@@ -24,11 +24,11 @@ If something goes wrong in your config, the plugin won't just scream at you and 
 ## Issue Levels
 Config issues will be shown in a list like this every time you reload and issues were detected in your config. A config issue is split up into multiple parts, starting with the **issue level**.
 
-Issues with the **HINT** level are small hints that could be problems, but not neccessarily, and are mostly in place to detect smaller issues like a missing bracket somewhere.
+Issues with the **HINT** level are small hints that could be problems, but not necessarily, and are mostly in place to detect smaller issues like a missing bracket somewhere.
 
 If an issue has the **WARNING** level, it indicates that something failed to load completely, or is clearly incorrect and should be fixed immediately.
 
-The **ERROR** level is the highest level available, and indicates some kind of internal error in the plugin or a failure to load the configuration file alltogehter. Internal errors often have an **exception message** / **stack trace** in the console associated with them, which should be reported on [the issues page](https://github.com/Membercat-Studios/Streamlabs-Integration/issues). Please DO NOT report ERROR level warnings related to yaml errors in your config, as those are caused by formatting/syntax errors in your file and are not related to any internal errors!
+The **ERROR** level is the highest level available, and indicates some kind of internal error in the plugin or a failure to load the configuration file altogether. Internal errors often have an **exception message** / **stack trace** in the console associated with them, which should be reported on [the issues page](https://github.com/Membercat-Studios/Streamlabs-Integration/issues). Please DO NOT report ERROR level warnings related to yaml errors in your config, as those are caused by formatting/syntax errors in your file and are not related to any internal errors!
 
 ## Config Paths
 Any found issue will read something like `[LEVEL/... at /a/lot/of/slashes]:`. The part after the "at" is the path the issue is located at. You can trace this down in your yaml config to find the exact element causing the issue:
@@ -56,7 +56,7 @@ If you have **a lot** of issues, or even a lot of instances of the same issue, t
 The `x25` in front of the issue indicated that there are 25 issues of that type, and all of them have been grouped together into one. As a result of that, the path is no longer visible, since there are 25 of them. Now, you obviously need the paths to actually fix the issues, so to actually get a list of every issue without any grouping, you can click *"show the issues in console"*, which will display a full, unfiltered list in your server's console. Note that if you have a lot of different issues, the plugin will cut off some of them and also give you the option to view all of them in the console.
 
 ## Suppressing Issues
-A kind of annoying **issue** with this entire system ~(no pun intended)~, especially with HINTs is that they could trigger if you did something that set them off, but whatever you did doesn't actually affect your config negatively. If that's the case, you'd be stuck with the plugin complaining about "that one missing bracket" everytime when reloading. This is why **issue suppresing** exists. Basically, by adding `__suppress: []` to any section of the config, you can suppress a specific issue in all of the sub-elements of that section.
+A kind of annoying **issue** with this entire system ~(no pun intended)~, especially with HINTs is that they could trigger if you did something that set them off, but whatever you did doesn't actually affect your config negatively. If that's the case, you'd be stuck with the plugin complaining about "that one missing bracket" every time when reloading. This is why **issue suppressing** exists. Basically, by adding `__suppress: []` to any section of the config, you can suppress a specific issue in all of the sub-elements of that section.
 
 ### Issue IDs
 Now how does the plugin actually know what issues you're trying to suppress? Remember that strange text next to the issue level I haven't talked about at all (for example `HINT/HB0`)? That is called an **issue ID**. They are used to identify a specific issue and can also be used to **suppress** that specific issue in your config.
@@ -67,8 +67,8 @@ actions:
   test:
     enabled: true
     action: twitch_follow
-    messages:
-      - '[ message with an open bracket'
+    steps:
+      - message: '[ message with an open bracket'
 ```
 But our intention here is actually to have a message starting with an open bracket instead of using the brackets to specify a message type.
 To suppress the bracket issue, we need to put `__suppress: ["HB0"]` somewhere (HB0 being the ID of that hint we're trying to suppress). Now we could just put it in the top layer of the file, right next to actions like this:

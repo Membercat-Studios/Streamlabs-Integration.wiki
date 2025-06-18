@@ -28,7 +28,7 @@ There are some placeholders that are considered to be **internal**, meaning they
 
 ## Available Event Types
 
-### streamlabs_donation
+### `streamlabs_donation`
 Triggered when someone donates money through **Streamlabs tipping**. This event type also works as a base for every other donation event, `amount` and `amount_double` have a different meaning depending on the event, `amount_formatted` will be empty in some cases, `currency` can either be a real currency, or something like "Bits" in other events.
 
 **Placeholders**
@@ -38,28 +38,28 @@ Triggered when someone donates money through **Streamlabs tipping**. This event 
 - **currency**: The currency of the donation (for example USD or EUR, for a full list, take a look at the [Streamlabs API Documentation](https://dev.streamlabs.com/docs/currency-codes))
 - **message**: The message sent with the donation, if no such message exists, it stays empty.
 
-### twitch_bits
+### `twitch_bits`
 Triggered when someone cheers with **Twitch Bits**.
 
 **Placeholders**
 - *All placeholders from the `streamlabs_donation` event type, with `amount` being the amount of twitch bits donated.*
 
-### twitch_follow
+### `twitch_follow`
 Triggered when someone **follows** on twitch.
 
-### twitch_host
+### `twitch_host`
 No clear documentation is available on this, seems to be similar or related to **Twitch Raids**.
 
 **Placeholders**
 - *All placeholders from the `streamlabs_donation` event type, with `amount` being the amount viewers.*
 
-### twitch_raid
+### `twitch_raid`
 Triggered when someone **raids** the twitch stream.
 
 **Placeholders**
 - *All placeholders from the `streamlabs_donation` event type, with `amount` being the amount of raiders.*
 
-### twitch_subscription
+### `twitch_subscription`
 Triggered when someone **subscribes** on twitch.
 
 **Placeholders**
@@ -69,10 +69,10 @@ Triggered when someone **subscribes** on twitch.
 - **sub_type**: Either **sub** for a normal subscription or **resub** for a renewed subscription
 - **sub_plan**: The name of the chosen subscription plan/tier
 
-### youtube_subscription
+### `youtube_subscription`
 Triggered when someone **subscribes** on youtube *(this is NOT the membership event)*.
 
-### youtube_gift_memberships
+### `youtube_gift_memberships`
 Triggered when someone **gifts memberships** on youtube.
 
 **Placeholders**
@@ -81,7 +81,7 @@ Triggered when someone **gifts memberships** on youtube.
 - **tier_name**: The name of the gifted membership tier
 
 
-### youtube_receive_membership
+### `youtube_receive_membership`
 Triggered when someone **receives** a gifted membership on youtube.
 
 **Placeholders**
@@ -89,7 +89,7 @@ Triggered when someone **receives** a gifted membership on youtube.
 - **tier_name**: The name of the gifted membership tier
 - **gifter**: The person who gifted this membership to the user
 
-### youtube_membership
+### `youtube_membership`
 Triggered when someone buys a **Youtube Membership**.
 
 **Placeholders**
@@ -98,7 +98,7 @@ Triggered when someone buys a **Youtube Membership**.
 - **months**: How many months of membership this user already has
 - **first_membership_date**: The date and time of the first membership bought by this user
 
-### youtube_superchat
+### `youtube_superchat`
 Triggered when someone sends a **Youtube Superchat**.
 
 **Placeholders**

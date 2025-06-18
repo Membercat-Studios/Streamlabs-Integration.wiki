@@ -1,4 +1,4 @@
-This page will go over some of the smaller, but useful features of the plugin that don't fit within any of the other pages.
+This page will go over some smaller but still important features that don't fit within any of the other pages.
 
 # Named Collections
 A **named collection** is a collection of specific elements within the game that have an associated **name** and (in most cases), an associated ID. Named collections can be used in a few places through the plugin (currently only the [`random_element`](https://github.com/Membercat-Studios/Streamlabs-Integration/wiki/Steps#random_element) and [`extract`](https://github.com/Membercat-Studios/Streamlabs-Integration/wiki/Steps#extract) queries) to interact with certain game features.

@@ -360,7 +360,7 @@ Here are some examples on how this step can be used:
 ```
 
 ### `random_element`
-Returns a random element from a **[named collection](https://github.com/Membercat-Studios/Streamlabs-Integration/wiki/Steps#command)**.
+Returns a random element from a **[named collection](https://github.com/Membercat-Studios/Streamlabs-Integration/wiki/Misc.-Features-&-Guides#named-collections)**.
 ```yaml
 - random_element: <collection>
   seed: <the random seed> # Optional
@@ -489,7 +489,7 @@ Here are some examples on how this step can be used:
 ```
 
 ### `extract`
-A transformation query that can *extract* an element of a [named collection](https://github.com/Membercat-Studios/Streamlabs-Integration/wiki/Steps#command) from a given input.
+A transformation query that can *extract* an element of a [named collection](https://github.com/Membercat-Studios/Streamlabs-Integration/wiki/Misc.-Features-&-Guides#named-collections) from a given input.
 ```yaml
 - extract: <collection>
   input: "<input value>"

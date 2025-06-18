@@ -57,7 +57,7 @@ Can be used to send a message in chat or as a title. [MiniMessage](https://docs.
 ```
 - **\<type\>**: The type of message to send, can be one of the following:
   - **message** *(default if left out)*: A normal message in chat
-  - **message_centered**: A normal chat message, but automatically centered based on the default minecraft character width
+  - **message_centered**: A normal chat message, but automatically centered based on the default minecraft character width *([@Mazurex](https://github.com/Mazurex) politely reminded me that the plugin obviously needed this functionality)*
   - **title**: A title that will be shown on screen
   - **subtitle**: A subtitle that will be shown below an active title. This will **ONLY** show up if a `title` message is also being shown!
 - **\<content\>**: The content of the message to show, supports placeholders and MiniMessage
@@ -468,3 +468,16 @@ A transformation query that can *extract* an element of a named collection from 
   output: <output placeholder>
 ```
 This query can be used to extract things like the name of a player or the ID of a biome from a chat message like "Please teleport me to Player123", ignoring things like capitalization and the location of the name in the message.
+
+Here are some examples on how this step can be used:
+```yaml
+- extract: player
+  input: "{message}"
+  output: "the_player"
+- command: "kill {$player}"
+
+- extract: living_entity_type
+  input: "{message}"
+  output: "entity"
+- command: "execute at {player} run summon {$entity}"
+```

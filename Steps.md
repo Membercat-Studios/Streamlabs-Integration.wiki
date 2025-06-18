@@ -178,14 +178,18 @@ The step will only stop action execution if the provided value is `true`, with t
 ```
 
 ### `function`
-Executes a function, optionally with the given parameters.
+Executes a function with the given parameters, can optionally be used as a query to get the function's output.
 ```yaml
 - function: <function name>
   parameters: # Optional
     <param name>: <param value> # value supports placeholders
+  output: <output placeholder> # Optional
 ```
 - **\<function name\>**: The name/ID of the function to run, supports placeholders
-- **parameters** *(optional)*: A list of parameters that will be passed to the function *(read more)*
+- **parameters** *(optional)*: A list of parameters that will be passed to the function
+
+> [!TIP]
+> To learn more on how functions work, make sure to read [this page](https://github.com/Membercat-Studios/Streamlabs-Integration/wiki/Functions,-custom-placeholders-and-string-conditions#functions)!
 
 Here are some examples on how this step can be used:
 ```yaml

@@ -44,6 +44,34 @@ actions:
 ```
 There's a lot of things you can do to integrate event data into your actions, and you can achieve some really cool things with more advanced steps and logic. If you want to see some examples of the crazy things you can do with this, take a look at `<insert link>`. We'd suggest you to first read the rest of the entire documentation, since some of the examples might be hard to understand or confusing otherwise.
 
+### Easier multi-step execution
+There can be cases where you'll need to execute the same step a few times, e.g. to send a lot of messages to the player. This can get pretty annoying quickly, since you'll have to add `message:` on every new line:
+```yaml
+- message: "This is line 1"
+- message: "This is line 2"
+- message: "test"
+- message: "another test"
+- message: "a lot of messages"
+```
+This is why the plugin allows you to use another format to execute the same step a few times:
+```yaml
+- message:
+    - "This is line 1"
+    - "This is line 2"
+    - "test"
+    - "another test"
+    - "a lot of messages"
+```
+This kind of format can be used on any step, as long as the step itself doesn't already take in a list of something else (e.g. most [logic steps](https://github.com/Membercat-Studios/Streamlabs-Integration/wiki/Steps#logic-steps)). If you want to use the additional properties some steps provide, you can still specify them like this, and they'll apply to all of the executed sub-steps:
+```yaml
+- command:
+    - "say test"
+    - "time set 0"
+    - "tp {player} 0 100 0"
+    - "execute at {player} run summon pig"
+  context: "{player}
+```
+
 # List of available steps
 This list will describe the function of every step, its properties and how it can be used.
 

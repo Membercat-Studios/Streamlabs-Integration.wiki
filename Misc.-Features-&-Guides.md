@@ -17,7 +17,7 @@ The following types of collections are currently supported:
 Most queries using named collections will return the ID of the selected collection item. For all collections except **`PLAYER`**, this will be their corresponding minecraft ID, meaning the output of those queries can directly be used in a related command. If a query requires the name of a named collection, most collections will use the English translation of the item in question.
 
 # When to use `server_thread`
-`server_thread` is a [property on `repeat` steps](https://github.com/Membercat-Studios/Streamlabs-Integration/wiki/Steps#repeat) that allows control over where the step is executed.
+`server_thread` is a property on certain logic steps (such as [`repeat`](https://github.com/Membercat-Studios/Streamlabs-Integration/wiki/Steps#repeat)) that allows control over where the step is executed.
 > [!NOTE]
 > This section gets quite technical and detailed. Feel free to continue reading if you're interested on how exactly it works, but it essentially comes down to this:
 >

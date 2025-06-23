@@ -295,6 +295,7 @@ Randomly selects a given amount of elements from a [named collection](https://gi
   server_thread: <true/false> # Optional, false by default
 ```
 - **collection**: The named collection to select elements from
+- **amount**: How many elements should be selected, supports placeholders
 - **selection_behavior**: Determines how elements are selected, can be one of:
   - **`NORMAL`**: Any random element from the collection will be selected for each step
   - **`TRY_NO_DUPLICATES`**: Will attempt to not select elements that have already been selected. If all elements of the collection have been selected at least once, duplicate elements may be selected

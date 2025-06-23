@@ -42,7 +42,6 @@ actions:
     steps:
       - command: "give YourMinecraftUsername minecraft:diamond {amount}"
 ```
-There's a lot of things you can do to integrate event data into your actions, and you can achieve some really cool things with more advanced steps and logic. If you want to see some examples of the crazy things you can do with this, take a look at `<insert link>`. We'd suggest you to first read the rest of the entire documentation, since some of the examples might be hard to understand or confusing otherwise.
 
 ### Easier multi-step execution
 There can be cases where you'll need to execute the same step a few times, e.g. to send a lot of messages to the player. This can get pretty annoying quickly, since you'll have to add `message:` on every new line:
@@ -131,7 +130,7 @@ Executes any minecraft command, with support for placeholders.
 
 This step also allows the use of a special `{player}` placeholder *(in the command and context)*, which, when used, will execute the given command for every player in the [`affected_players`](https://github.com/Membercat-Studios/Streamlabs-Integration/wiki/Configuration-and-Issues#affected-players) list, with the placeholder being replaced with thier name. If the placeholder is used in the `context` property, the first player from `affected_players` will be used.
 > [!TIP]
-> This step can optionally be used as a query to access the output of the command as a placeholder
+> This step can optionally be [used as a query](https://github.com/Membercat-Studios/Streamlabs-Integration/wiki/Steps#command-1) to access the output of the command as a placeholder
 
 Here are some examples on how this step can be used:
 ```yaml
@@ -234,7 +233,10 @@ Executes the given steps **n** amount times, with **n** being configurable throu
   server_thread: <true/false> # Optional, false by default
 ```
 - **amount**: How many times the given steps should be executed, supports placeholders
-- **server_thread**: Whether to run all of the selected steps on the server thread, read more here
+- **server_thread**: Whether to run all of the given steps on the server thread / "in one tick"
+
+> [!WARNING]
+> Incorrect usage of `server_thread` can result in the entire server freezing, make sure to read [this page](https://github.com/Membercat-Studios/Streamlabs-Integration/wiki/Misc.-Features-&-Guides#when-to-use-server_thread) for more information!
 
 Here are some examples on how this step can be used:
 ```yaml

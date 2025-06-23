@@ -46,3 +46,17 @@ Knowing all of this, here are some things to keep in mind when using `server_thr
 
 > [!TIP]
 > If you want to run parts of your configuration that don't use loops on the server thread, simply wrap them within a `repeat` step with `amount` set to `1` and `server_thread` enabled!
+
+# Actions in detail
+Actions have some additional properties that haven't been covered on other pages, which we'll go over now.
+```yaml
+actions:
+  my_action:
+    enabled: <true/false> # true if left out
+    instancing_behavior: <CANCEL_PREVIOUS/RUN_IN_PARALLEL> # Optional, CANCEL_PREVIOUS by default
+    stop_on_failure: <true/false> # Optional, false by default
+    ...
+```
+- **enabled**: If disabled, the action won't be ran at all.
+- **instancing_behavior**: Determines how the action behaves when triggered again while a previous instance of the same action is still running. **`CANCEL_PREVIOUS`** will stop the previous instance, and **`RUN_IN_PARALLEL`** will start another instance and run both of them at the same time.
+- **stop_on_failure**: If a step fails because of an error, the entire action will be canceled. Note that this only applies to actual errors, not things like being unable to parse the `amount` of a `repeat` step.

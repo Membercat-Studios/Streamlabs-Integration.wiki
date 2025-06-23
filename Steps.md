@@ -83,10 +83,10 @@ Can be used to send a message in chat or as a title. [MiniMessage](https://docs.
   title_fade_out: <time in ms> # Optional
 ```
 - **\<type\>**: The type of message to send, can be one of the following:
-  - **message** *(default if left out)*: A normal message in chat
-  - **message_centered**: A normal chat message, but automatically centered based on the default minecraft character width *([@Mazurex](https://github.com/Mazurex) politely reminded me that the plugin obviously needed this functionality)*
-  - **title**: A title that will be shown on screen
-  - **subtitle**: A subtitle that will be shown below an active title. This will **ONLY** show up if a `title` message is also being shown!
+  - **`message`** *(default if left out)*: A normal message in chat
+  - **`message_centered`**: A normal chat message, but automatically centered based on the default minecraft character width *([@Mazurex](https://github.com/Mazurex) politely reminded me that the plugin obviously needed this functionality)*
+  - **`title`**: A title that will be shown on screen
+  - **`subtitle`**: A subtitle that will be shown below an active title. This will **ONLY** show up if a `title` message is also being shown!
 - **\<content\>**: The content of the message to show, supports placeholders and MiniMessage
 - **title_fade_in** *(optional)*: The fade-in time for a title (in milliseconds)
 - **title_stay** *(optional)*: The time a title will stay on screen (in milliseconds)
@@ -281,6 +281,49 @@ Here are some examples on how this step can be used:
     - command: "kill {player}"
     - message: "<green>You survived!"
   seed: 123456
+```
+
+### `bulk_random_elements`
+Randomly selects a given amount of elements from a [named collection](https://github.com/Membercat-Studios/Streamlabs-Integration/wiki/Misc.-Features-&-Guides#named-collections) and executes the given steps for each of them.
+```yaml
+- bulk_random_elements:
+    <steps to execute>
+  collection: <named collection> # Required
+  amount: <amount of elements> # Defaults to 2 when left out
+  selection_behavior: <NORMAL/TRY_NO_DUPLICATES/FORCE_NO_DUPLICATES> # Optional, NORMAL by default
+  seed: <the random seed> # Optional
+  server_thread: <true/false> # Optional, false by default
+```
+- **collection**: The named collection to select elements from
+- **selection_behavior**: Determines how elements are selected, can be one of:
+  - **`NORMAL`**: Any random element from the collection will be selected for each step
+  - **`TRY_NO_DUPLICATES`**: Will attempt to not select elements that have already been selected. If all elements of the collection have been selected at least once, duplicate elements may be selected
+  - **`FORCE_NO_DUPLICATES`**: Will also try to avoid duplicates, but if all elements have been selected at least once, no more steps will be executed instead
+- **seed**: The seed used to randomly select a step, a time-based seed will be used if left out
+- **server_thread**: Whether to run all of the given steps on the server thread / "in one tick"
+
+This step will execute the given steps for each of the selected elements from the collection. For each of those iterations, the step will replace the `{$element_id}` and `{$element_name}` placeholders with the ID and name of the selected element.
+
+> [!WARNING]
+> Incorrect usage of `server_thread` can result in the entire server freezing, make sure to read [this page](https://github.com/Membercat-Studios/Streamlabs-Integration/wiki/Misc.-Features-&-Guides#when-to-use-server_thread) for more information!
+
+Here are some examples on how this step can be used:
+```yaml
+# Selects 15 random items and gives them to the player
+- bulk_random_elements:
+    - command: "give {player} {$element_id}"
+    - message: "<green>You have been given {$element_name}!"
+  collection: item
+  amount: 15
+  server_thread: true
+
+# Selects 10 random players and spawns creepers at them
+- bulk_random_elements:
+    - command: "execute at {$element_id} run summon creeper"
+  collection: player
+  selection_behavior: FORCE_NO_DUPLICATES
+  amount: 10
+  server_thread: true
 ```
 
 ### `check`

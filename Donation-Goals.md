@@ -19,7 +19,7 @@ goal_types:
 ```
 Let's take a look at this example goal type. The `add_amount` property specifies how much we want to add to the goal every time it gets triggered, this could be as simple as a "1" to add 1 to the goal each time, or in this case, we're using the `{amount}` placeholder to add the amount of bits donated. Note that you can also use **any math expression** in here, just like the [execution count](https://github.com/Membercat-Studios/Streamlabs-Integration/wiki/Commands#execution-count) in commands.
 
-The `conditions` let you specify when something will be added to the goal, those will be checked on every Streamlabs event. To filter out only twitch bits events, we're using the **_type** [internal placeholder](https://github.com/Membercat-Studios/Streamlabs-Integration/wiki/Event-Types-&-Placeholders#placeholders-for-every-event-type).
+The `conditions` let you specify when something will be added to the goal, those will be checked on every Streamlabs event. To filter out only twitch bits events, we're using the **_type** [internal placeholder](https://github.com/Membercat-Studios/Streamlabs-Integration/wiki/Event-Types-&-Placeholders#placeholders-for-every-event-type). To start a goal, run `/streamlabs goal start {goal_type} {amount}` with `goal_type` being the goal type you want to use and `amount` being the actual amount you want to reach (for example 2000 to set a goal at 2000 bits)!
 
-At last, donation goals also support steps and rate limiters (like any action), which will be run when the goal is reached.
-To start a goal, run `/streamlabs goal start {goal_type} {amount}` with `goal_type` being the goal type you want to use and `amount` being the actual amount you want to reach (for example 2000 to set a goal at 2000 bits)!
+> [!TIP]
+> Goal types work similarly to normal actions, meaning you can use features like [`instancing_behavior`](https://github.com/Membercat-Studios/Streamlabs-Integration/wiki/Misc.-Features-&-Guides#actions-in-detail) (when the goal completes) and [`rate_limiters`](https://github.com/Membercat-Studios/Streamlabs-Integration/wiki/Rate-Limiters) (every time the goal triggers)!

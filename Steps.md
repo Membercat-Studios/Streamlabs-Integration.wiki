@@ -448,9 +448,9 @@ A transformation query that takes in a [regular expression](https://en.wikipedia
 ```
 - **\<regex\>**: A [regular expression](https://en.wikipedia.org/wiki/Regular_expression) that is used to match the input value. If you're not familiar with regex, I'd recommend websites like [regex101](https://regex101.com/) or [AutoRegex](https://www.autoregex.xyz/) *(I wouldn't usually recommend using AI tools in programming related scenarios, unless you know what you're doing. In this case, it can just be helpful if you don't have the time to learn how regex works!)*
 - **action**: The action to perform on the input using the given expression:
-   - **MATCH**: If some part of the input matches the expression, that part will be returned
-   - **REPLACE**: If some part of the input matches the expression, that part will be replaced with the value in `replacement`
-   - **GROUP**: Makes the query return the value of a [named capturing group](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Regular_expressions/Named_capturing_group) in the expression
+   - **`MATCH`**: If some part of the input matches the expression, that part will be returned
+   - **`REPLACE`**: If some part of the input matches the expression, that part will be replaced with the value in `replacement`
+   - **`GROUP`**: Makes the query return the value of a [named capturing group](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Regular_expressions/Named_capturing_group) in the expression
 - **use_placeholders**: Whether placeholders should be enabled in the expression.
 - **replacement**: The replacement to use if `action` is set to `REPLACE`
 - **group**: The name of the capturing group to use if `action` is set to `GROUP`

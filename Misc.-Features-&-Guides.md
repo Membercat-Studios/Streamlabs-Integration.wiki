@@ -1,7 +1,7 @@
 This page will go over some smaller but still important features that don't fit within any of the other pages.
 
 # Named Collections
-A **named collection** is a collection of specific elements within the game that have an associated **name** and (in most cases), an associated ID. Named collections can be used in a few places through the plugin (currently only the [`random_element`](https://github.com/Membercat-Studios/Streamlabs-Integration/wiki/Steps#random_element) and [`extract`](https://github.com/Membercat-Studios/Streamlabs-Integration/wiki/Steps#extract) queries) to interact with certain game features.
+A **named collection** is a collection of specific elements within the game that have an associated **name** and (in most cases), an associated ID. Named collections can be used in a few places through the plugin (e.g. the [`random_element`](https://github.com/Membercat-Studios/Streamlabs-Integration/wiki/Steps#random_element) and [`extract`](https://github.com/Membercat-Studios/Streamlabs-Integration/wiki/Steps#extract) queries) to interact with certain game features.
 
 The following types of collections are currently supported:
 - **`PLAYER`**: A collection of every online player on the server, with the ID being the player's name

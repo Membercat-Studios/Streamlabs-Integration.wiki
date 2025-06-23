@@ -388,14 +388,14 @@ Optionally, you **can** also specify a minimum bound, by separating both numbers
 
 Here are some examples on how this step can be used:
 ```yaml
-- random_number: 1|10
+- random_number: 1|11
   output: "spawn_amount"
 - repeat:
     - command: "execute at {player} run summon zombie"
   amount: "{$spawn_amount}"
   server_thread: true
 
-- random_number: 1|64
+- random_number: 1|65 # 65 is exclusive, meaning the query will generate a value between 1 and 64
   output: "amount"
 - command: "give {player} minecraft:stick {$amount}"
 

@@ -1,10 +1,13 @@
-This page will give you detailed information about all of the available event types. Event types are specified in the `action` field of any action and determine which Streamlabs event (for example gifted youtube memberships or a twitch donation) will trigger that action:
+This page will give you detailed information about all of the available event types. Event types are specified in the `action` field of any action and determine which Streamlabs event (for example gifted YouTube memberships or a Twitch donation) will trigger that action:
 ```yaml
   example_reward:
     enabled: true
     action: (Event type)
     ...
 ```
+
+> [!TIP]
+> Actions have more properties you can use for more advanced purposes, take a look at [this page](https://github.com/Membercat-Studios/Streamlabs-Integration/wiki/Misc.-Features-&-Guides#actions-in-detail) to learn more!
 
 ## Placeholders
 Depending on the event type, you can use different **placeholders** in the rest of the action configuration. Those placeholders include things like the donated amount of money, donation message and the donator. Placeholders are always written in this format:

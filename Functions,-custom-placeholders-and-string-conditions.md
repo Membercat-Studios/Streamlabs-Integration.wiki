@@ -24,7 +24,7 @@ Conditions are essential to limit execution on an action, but there are certain 
 ```yaml
 spawn_zombie:
   enabled: true
-  action: twitch_bits
+  events: twitch_bits
   conditions:
     - '{message}.>zombie'
   steps:
@@ -33,7 +33,7 @@ spawn_zombie:
 
 spawn_skeleton:
   enabled: true
-  action: twitch_bits
+  events: twitch_bits
   conditions:
     - '{message}.>skeleton'
   steps:
@@ -42,7 +42,7 @@ spawn_skeleton:
 
 spawn_wither:
   enabled: true
-  action: twitch_bits
+  events: twitch_bits
   conditions:
     - '{message}.>wither'
   steps:
@@ -54,7 +54,7 @@ You can see that we have to repeat a lot, which is going to make it harder to ch
 actions:
   spawn_mob:
     enabled: true
-    action: twitch_bits
+    events: twitch_bits
     steps:
       - message: '[title]<red>Spawning {!mob_from_message}...'
       - command: 'execute at {player} run summon {!mob_from_message} ~ ~1 ~'
@@ -106,7 +106,7 @@ You might be wondering how and when functions can be used to save time and creat
 actions:
   gifted_memberships_message:
     enabled: true
-    action: youtube_gift_memberships
+    events: youtube_gift_memberships
     steps:
       - message:
           - "<green>-----------------------------------------------------"
@@ -120,7 +120,7 @@ actions:
 
   bits_message:
     enabled: true
-    action: twitch_bits
+    events: twitch_bits
     steps:
       - message:
           - "<green>-----------------------------------------------------"
@@ -138,7 +138,7 @@ actions:
 
   raid_message:
     enabled: true
-    action: twitch_raid
+    events: twitch_raid
     steps:
       - message:
           - "<green>-----------------------------------------------------"
@@ -170,7 +170,7 @@ functions:
 actions:
   gifted_memberships_message:
     enabled: true
-    action: youtube_gift_memberships
+    events: youtube_gift_memberships
     steps:
       - function: donation_effect
         parameters:
@@ -178,7 +178,7 @@ actions:
 
   bits_message:
     enabled: true
-    action: twitch_bits
+    events: twitch_bits
     steps:
       - function: donation_effect
         parameters:
@@ -190,7 +190,7 @@ actions:
 
   raid_message:
     enabled: true
-    action: twitch_raid
+    events: twitch_raid
     steps:
       - function: donation_effect
         parameters:

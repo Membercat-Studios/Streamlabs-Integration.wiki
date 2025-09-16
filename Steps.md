@@ -78,6 +78,7 @@ This list will describe the function of every step, its properties and how it ca
 Can be used to send a message in chat or as a title. [MiniMessage](https://docs.advntr.dev/minimessage) formatting for colors etc. is supported, as well as placeholders.
 ```yaml
 - message: "[<type>]<content>"
+  audience: <player selector> # Optional, default = affected players
   title_fade_in: <time in ms> # Optional
   title_stay: <time in ms> # Optional
   title_fade_out: <time in ms> # Optional
@@ -87,14 +88,16 @@ Can be used to send a message in chat or as a title. [MiniMessage](https://docs.
   - **`message_centered`**: A normal chat message, but automatically centered based on the default minecraft character width *([@Mazurex](https://github.com/Mazurex) politely reminded me that the plugin obviously needed this functionality)*
   - **`title`**: A title that will be shown on screen
   - **`subtitle`**: A subtitle that will be shown below an active title. This will **ONLY** show up if a `title` message is also being shown!
+  - **`actionbar`**: The message will show up in the actionbar (text above the hotbar) for a short period of time.
 - **\<content\>**: The content of the message to show, supports placeholders and MiniMessage
+- **audience**: A player selector specifying who to send the message to. By default, messages get sent to all [`affected_players`](https://github.com/Membercat-Studios/Streamlabs-Integration/wiki/Configuration-and-Issues#affected-players).
 - **title_fade_in** *(optional)*: The fade-in time for a title (in milliseconds)
 - **title_stay** *(optional)*: The time a title will stay on screen (in milliseconds)
 - **title_fade_out** *(optional)*: The fade-out time for a title (in milliseconds)
 > [!IMPORTANT]
 > The **title_fade_in**, **title_stay** and **title_fade_out** properties will only take effect when using the `title` message type, **NOT** `subtitle`!
 > 
-> Be aware that messages will also only be received by players in the [`affected_players`](https://github.com/Membercat-Studios/Streamlabs-Integration/wiki/Configuration-and-Issues#affected-players) list!
+> Be aware that messages will only be received by players in the [`affected_players`](https://github.com/Membercat-Studios/Streamlabs-Integration/wiki/Configuration-and-Issues#affected-players) list, unless you specify `audience` by e.g. setting it to `@a`!
 
 Here are some examples on how this step can be used:
 ```yaml
@@ -105,10 +108,13 @@ Here are some examples on how this step can be used:
 - message: "<red>I am red!"
 - message: "I am <b>bold</b>!"
 - message: "You can click <click:open_url:https://docs.advntr.dev/minimessage><aqua>This link</aqua></click> to find out more!"
+  audience: "YourMinecraftUsername" # Only the player named YourMinecraftUsername will see this message
 - message: "{user} just donated {amount_formatted}, <green>thanks</green>!"
+  audience: "@a" # Every player on the server will see this message
 
 - message: "[title]A title"
 - message: "[subtitle]And a subtitle"
+- message: "[actionbar]I am an actionbar message!"
 
 - message: "[title]Another title"
   title_fade_in: 5000
@@ -120,12 +126,12 @@ Executes any minecraft command, with support for placeholders.
 ```yaml
 - command: "<command>"
   timeout: <time in ms> # Optional, default 500ms
-  context: <entity selector> # Optional, default = server console
+  context: <player selector> # Optional, default = server console
   cancel_on_invalid_context: <true/false> # Optional, default false
 ```
 - **\<command\>**: The command to execute, supports placeholders
 - **timeout** *(optional)*: How long the plugin will wait for the command to finish executing *(in milliseconds)*
-- **context** *(optional)*: What is executing the command, e.g. a certain player or the server console, if left out. Supports placeholders
+- **context** *(optional)*: A player selector specifying who is executing the command, if left out the command will be ran by the server console.
 - **cancel_on_invalid_context** *(optional)*: Whether the plugin should cancel the command execution if an invalid context was provided. If set to `false` (and by default), the plugin will execute the command as the server console instead
 
 This step also allows the use of a special `{player}` placeholder *(in the command and context)*, which, when used, will execute the given command for every player in the [`affected_players`](https://github.com/Membercat-Studios/Streamlabs-Integration/wiki/Configuration-and-Issues#affected-players) list, with the placeholder being replaced with thier name. If the placeholder is used in the `context` property, the first player from `affected_players` will be used.

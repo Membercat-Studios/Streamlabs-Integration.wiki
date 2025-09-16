@@ -38,7 +38,7 @@ Here's an example of an action with a `command` step that gives the player as ma
 actions:
   give_diamonds:
     enabled: true
-    action: youtube_gift_memberships
+    events: youtube_gift_memberships
     steps:
       - command: "give YourMinecraftUsername minecraft:diamond {amount}"
 ```

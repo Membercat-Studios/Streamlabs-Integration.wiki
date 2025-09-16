@@ -31,7 +31,7 @@ Here's an example of a basic `message` step:
 In this case, `message` is the step type, determining that we want to send a message, and `"This is a test message!"`is the step data which is used to send that message.
 
 ### Placeholders
-A lot of steps allow you to use [placeholders](https://github.com/Membercat-Studios/Streamlabs-Integration/wiki/Event-Types-&-Placeholders#placeholders) in their data and additional properties, to allow for full integratio of data from the [Streamlabs event](https://github.com/Membercat-Studios/Streamlabs-Integration/wiki/Event-Types-&-Placeholders#placeholders) into the step execution.
+A lot of steps allow you to use [placeholders](https://github.com/Membercat-Studios/Streamlabs-Integration/wiki/Event-Types-&-Placeholders#placeholders) in their data and additional properties, to allow for full integration of data from the [Streamlabs event](https://github.com/Membercat-Studios/Streamlabs-Integration/wiki/Event-Types-&-Placeholders#placeholders) into the step execution.
 
 Here's an example of an action with a `command` step that gives the player as many diamonds as the amount of gifted memberships:
 ```yaml

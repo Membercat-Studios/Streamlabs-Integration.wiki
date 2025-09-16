@@ -1,8 +1,8 @@
-This page will give you detailed information about all of the available event types. Event types are specified in the `action` field of any action and determine which Streamlabs event (for example gifted YouTube memberships or a Twitch donation) will trigger that action:
+This page will give you detailed information about all of the available event types. Event types are specified in the `events` field of any action and determine which Streamlabs events (for example gifted YouTube memberships or a Twitch donation) will trigger that action:
 ```yaml
-  example_reward:
-    enabled: true
-    action: (Event type)
+example_reward:
+  enabled: true
+  events: (Event types, separated by commas)
     ...
 ```
 

@@ -215,7 +215,7 @@ Prints a message to the server's console. Messages might not show up if the appl
 - **\<level\>**: The **logging level** to print the message at. Can be one of the following:
   - **`SEVERE`**: The highest level available, used for severe errors / problems, often appears in red color.
   - **`WARNING`**: The 2nd highest logging level, used for important warnings. Often appears in yellow color.
-  - **`INFO`**: The "default" logging level, used for casual messages and status information.
+  - **`INFO`** *(default if left out)*: The "default" logging level, used for casual messages and status information.
   - **`CONFIG`**: A lower logging level, intended for configuration related messages.
   - **`FINE`**: A lower logging level, intended for usually not important messages
   - **`FINER`**: A "finer" version of `FINE`, intended for less important messages
@@ -240,9 +240,11 @@ Here are some examples on how this step can be used:
 Creates or changes an existing variable placeholder with the given value.
 ```yaml
 - set_placeholder: "[<placeholder name>]<value>"
+  ignore_placeholders: <true/false> # Optional, false by default
 ```
 - **\<placeholder name\>**: The name of the placeholder to create/change
 - **\<value\>**: The value to set the placeholder to, supports placeholders and math expressions
+- **ignore_placeholders** *(optional)*: Whether to ignore placeholders in the value when setting the placeholder. Note that those placeholders will still be evaluated if this placeholders is used in other steps, this function can just be useful if the placeholders shouldn't be evaluated when the placeholder is set.
 
 Variable placeholders created by this step will look like this: `{#placeholder}`. Here are some examples on how this step can be used:
 ```yaml

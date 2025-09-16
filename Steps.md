@@ -7,7 +7,7 @@ An **action** has a `steps` property that contains all of the steps that will be
 actions:
   my_action:
     enabled: true
-    action: youtube_gift_memberships
+    events: youtube_gift_memberships
     steps:
       - message: "It works!"
 ```

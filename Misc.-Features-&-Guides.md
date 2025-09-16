@@ -7,7 +7,7 @@ Named collections can also have additional **properties** that include more deta
 - **display_name**: The name of the collection, this property can be empty ("") if no name is available.
 - **display_name_safe**: The name of the collection, if no name is available, one will be generated from the ID by replacing the underscore (`_`) characters with spaces.
 
-The following types of collections are currently available:
+The following types of collections are currently available *(default filters are explained in another section below)*:
 <details>
 <summary><b>List of named collections and their properties and default filters</b></summary>
 
@@ -35,6 +35,9 @@ If an additional property returns a chat component (e.g. the `display_name` and 
 >
 > This means that directly accessing or displaying an additional property (e.g. `{$element.property}`) may lead to it not being evaluated at all *(not returning `""`, but just staying as a placeholder)*, since only the normal placeholder (`{$element}`) will be replaced with empty text (`""`) in that case.
 > It is recommended to check for the normal placeholder being empty before doing display / important operations with element properties.
+ 
+## Collection Filters
+
 
 # When to use `server_thread`
 `server_thread` is a property on certain logic steps (such as [`repeat`](https://github.com/Membercat-Studios/Streamlabs-Integration/wiki/Steps#repeat)) that allows control over where the step is executed.

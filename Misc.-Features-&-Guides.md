@@ -53,10 +53,10 @@ Actions have some additional properties that haven't been covered on other pages
 actions:
   my_action:
     enabled: <true/false> # true if left out
-    instancing_behavior: <CANCEL_PREVIOUS/RUN_IN_PARALLEL> # Optional, CANCEL_PREVIOUS by default
+    instancing_behavior: <CANCEL_PREVIOUS/RUN_IN_PARALLEL/QUEUE/GLOBAL_QUEUE> # Optional, CANCEL_PREVIOUS by default
     stop_on_failure: <true/false> # Optional, false by default
     ...
 ```
 - **enabled**: If disabled, the action won't be ran at all.
-- **instancing_behavior**: Determines how the action behaves when triggered again while a previous instance of the same action is still running. **`CANCEL_PREVIOUS`** will stop the previous instance, and **`RUN_IN_PARALLEL`** will start another instance and run both of them at the same time.
+- **instancing_behavior**: Determines how the action behaves when triggered again while a previous instance of the same action is still running. **`CANCEL_PREVIOUS`** will stop the previous instance, and **`RUN_IN_PARALLEL`** will start another instance and run both of them at the same time. `QUEUE` will queue the action until the previous one is complete, and `GLOBAL_QUEUE` will queue the action until all other instances of any action have completed.
 - **stop_on_failure**: If a step fails because of an error, the entire action will be canceled. Note that this only applies to actual errors, not things like being unable to parse the `amount` of a `repeat` step.

@@ -205,6 +205,37 @@ Here are some examples on how this step can be used:
 - function: "{function_name_placeholder}"
 ```
 
+### `log`
+Prints a message to the server's console. Messages might not show up if the application's logging level is above the selected level.
+```yaml
+- log: "[<level>]<content>" # Content supports placeholders
+  prefix: <logging prefix> # Optional, defaults to "SL / Log Step"
+  include_path: <true/false> # Optional, false by default
+```
+- **\<level\>**: The **logging level** to print the message at. Can be one of the following:
+  - **`SEVERE`**: The highest level available, used for severe errors / problems, often appears in red color.
+  - **`WARNING`**: The 2nd highest logging level, used for important warnings. Often appears in yellow color.
+  - **`INFO`**: The "default" logging level, used for casual messages and status information.
+  - **`CONFIG`**: A lower logging level, intended for configuration related messages.
+  - **`FINE`**: A lower logging level, intended for usually not important messages
+  - **`FINER`**: A "finer" version of `FINE`, intended for less important messages
+  - **`FINEST`**: The lowest logging level available.
+- **prefix** *(optional)*: The logging prefix to use, this will usually show up in console like this: `[Prefix] The message`
+- **include_path** *(optional)*: Whether to append the path of this step to the message. The path will be formatted the same way like in a [configuration issue](https://github.com/Membercat-Studios/Streamlabs-Integration/wiki/Configuration-and-Issues#config-paths).
+
+
+Here are some examples on how this step can be used:
+```yaml
+- log: "Hello world from the console!"
+- log: "[warning]Important message!"
+- log: "[severe]An error has occurred!"
+
+- log: "Something went wrong."
+  include_path: true
+- log: "Custom prefix message!"
+  prefix: "My Custom Prefix"
+```
+
 ### `set_placeholder`
 Creates or changes an existing variable placeholder with the given value.
 ```yaml
@@ -383,10 +414,12 @@ Returns a random number from the given range.
 ```yaml
 - random_number: <range>
   decimal: <amount of decimal places> # Optional, default 0
+  placeholders: <true/false> # Optional, false by default
   seed: <the random seed> # Optional
   output: <output placeholder>
 ```
 - **decimal**: The amount of decimal places to return, e.g. `2` will return a number like `0.01` and `4` returns `0.0058`
+- **placeholders**: Whether to parse placeholders in the number range. Note that enabling this property will disable config-reload-time format warnings!
 - **seed**: The seed used to generate the random number, a time-based seed will be used if left out
 
 The **range** is used to specify the minimum (inclusive) and maximum (exclusive) bounds for the random number. By just specifying one number, the minimum bound will be set to zero.
